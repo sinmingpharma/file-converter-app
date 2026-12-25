@@ -1,10 +1,10 @@
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#f2f4f7);--soft:light-dark(#555c66,#a9b1bd);--field:light-dark(#f1f2f4,#1b2028);
---word:light-dark(#0a5cff,#4d8bff);--excel:light-dark(#00874c,#21b573);--powerpoint:light-dark(#e2541b,#ff7a45);--email:light-dark(#f0a800,#ffc233);--pdf:light-dark(#d3122a,#ff4a5e)}
+--word:light-dark(#0a5cff,#4d8bff);--excel:light-dark(#00874c,#21b573);--powerpoint:light-dark(#e2541b,#ff7a45);--email:light-dark(#f0a800,#ffc233);--pdf:light-dark(#d3122a,#ff4a5e);--photo:light-dark(#8a35d6,#b983ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @supports not (color:light-dark(#000,#fff)){
-:root{--bg:#fff;--ink:#111418;--soft:#555c66;--field:#f1f2f4;--word:#0a5cff;--excel:#00874c;--powerpoint:#e2541b;--email:#f0a800;--pdf:#d3122a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1116;--ink:#f2f4f7;--soft:#a9b1bd;--field:#1b2028;--word:#4d8bff;--excel:#21b573;--powerpoint:#ff7a45;--email:#ffc233;--pdf:#ff4a5e}}
+:root{--bg:#fff;--ink:#111418;--soft:#555c66;--field:#f1f2f4;--word:#0a5cff;--excel:#00874c;--powerpoint:#e2541b;--email:#f0a800;--pdf:#d3122a;--photo:#8a35d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1116;--ink:#f2f4f7;--soft:#a9b1bd;--field:#1b2028;--word:#4d8bff;--excel:#21b573;--powerpoint:#ff7a45;--email:#ffc233;--pdf:#ff4a5e;--photo:#b983ff}}
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -14,7 +14,7 @@ h1{font-size:34px;font-weight:800;line-height:1.05;margin:0 0 18px;letter-spacin
 h2{font-size:19px;font-weight:800;margin:0 0 10px;line-height:1.2}
 h2:focus{outline:0}
 #map{display:block;width:calc(100% + 20px);height:auto;margin-bottom:26px;overflow:visible}
-#map .word{stroke:var(--word)}#map .excel{stroke:var(--excel)}#map .powerpoint{stroke:var(--powerpoint)}#map .email{stroke:var(--email)}#map .pdf{stroke:var(--pdf)}
+#map .word{stroke:var(--word)}#map .excel{stroke:var(--excel)}#map .powerpoint{stroke:var(--powerpoint)}#map .email{stroke:var(--email)}#map .pdf{stroke:var(--pdf)}#map .photo{stroke:var(--photo)}
 #map path{transition:opacity .25s}#map[data-on] path:not(.on){opacity:.16}
 #map .dot circle{fill:var(--bg);stroke:var(--ink);stroke-width:4}
 #map text{font-size:14px;font-weight:700;fill:var(--ink)}#map text:last-child{font-size:16px;font-weight:800}
@@ -28,6 +28,16 @@ ol li::after{content:"";position:absolute;left:0;top:0;width:22px;height:22px;bo
 #file{position:absolute;opacity:0;width:1px;height:1px}
 #file:focus-visible~#pick,#pick:has(+#file:focus-visible),button:focus-visible,#to input:focus-visible+span{outline:3px solid var(--word);outline-offset:3px}
 #pick.over{outline:3px dashed var(--ink)}
+#snap{margin-top:8px}
+#shots{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+#shots li{padding:0;position:relative}#shots li::before,#shots li::after{display:none}
+#shots img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--field)}
+#shots button{position:absolute;top:0;right:0;width:44px;min-height:44px;padding:0;background:none;display:grid;place-items:center}
+#shots button::before{content:"\00d7";width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 20px/25px system-ui}
+#mailset{display:grid;gap:8px;padding:14px;background:var(--field);border-radius:12px}#mailset label{font-weight:700}
+#addr{font:inherit;min-height:48px;width:100%;padding:8px 12px;border:2px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
+#mailhint{margin:0 0 6px;color:var(--soft);overflow-wrap:anywhere}#mailhint b{color:var(--ink)}
+#mailedit{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;padding:10px 0;font-weight:700}#mailedit:focus-visible{outline:3px solid var(--word)}
 #to{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-bottom:14px}
 #to label{position:relative;cursor:pointer}#to input{position:absolute;opacity:0}
 #to span{display:grid;place-items:center;min-height:52px;border-radius:12px;background:var(--field);font-weight:700;border:3px solid transparent}

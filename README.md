@@ -5,6 +5,7 @@ A phone app for iPhone and Android that converts files on the phone itself. Noth
 | From | To |
 |---|---|
 | Word (.docx), Excel and Google Sheets (.xlsx), PowerPoint (.pptx), Outlook and other email (.msg, .eml) | PDF |
+| Photos, taken in the app or chosen from the phone | PDF, one page each |
 | PDF | Word, Excel, PowerPoint |
 
 ## Use it on a phone
@@ -15,6 +16,10 @@ The app is the `app` folder: plain web files with no build step. Put that folder
 - **Android:** open the address in Chrome, tap the menu, then Install app or Add to Home screen.
 
 After the first visit has finished loading, it also works with no internet.
+
+## Back up by email
+
+After converting, **Back up by email** opens the phone's share sheet with the file attached. The backup address is typed once, kept only on that phone, and copied so it can be pasted into the To box. Nothing is sent until the person sends it.
 
 ## Known limits
 

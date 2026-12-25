@@ -57,3 +57,12 @@ from email.message import EmailMessage
 m=EmailMessage();m['Subject']='Delivery schedule for January';m['From']='Mei Tan <mei@example.com>';m['To']='Sam Lee <sam@example.com>';m['Cc']='ops@example.com';m['Date']='Mon, 21 Dec 2026 09:30:00 +0800'
 m.set_content('plain');m.add_alternative('<html><head><style>body{font-family:Arial;font-size:14px} .h{background:#eef;color:#036}</style></head><body><p>Hi Sam,</p><p>Here is the <b>January</b> schedule:</p><ul><li>First van on Monday</li><li>Second van on Friday</li></ul><table class="h" border="1" cellpadding="6"><tr><td>Van</td><td>Load</td></tr><tr><td>1</td><td>20 boxes</td></tr></table><img src="cid:p1" width="200"><img src="https://example.com/t.gif"><p>Thanks,<br>Mei</p></body></html>',subtype='html')
 m.get_payload()[1].add_related(open('test/in/pic.png','rb').read(),'image','png',cid='<p1>');m.add_attachment(b'x',maintype='application',subtype='octet-stream',filename='plan.xlsx');open('test/in/mail.eml','wb').write(m.as_bytes())
+
+# Photos: one stored sideways with a "turn me" mark, as phones do, and one wide. The red corner is top left when upright.
+def photo(name, w, h, turn=None):
+    from PIL import Image, ImageDraw
+    im = Image.new('RGB', (w, h), '#dfe8f5'); d = ImageDraw.Draw(im); d.rectangle((0, 0, w // 4, h // 4), fill='red'); d.text((w // 2, h // 2), name, fill='black', font_size=w // 12)
+    ex = Image.Exif()
+    if turn: im = im.transpose(Image.Transpose.ROTATE_90); ex[0x112] = 6
+    im.save('test/in/' + name, quality=90, exif=ex)
+photo('turned.jpg', 3000, 4000, True); photo('wide.jpg', 4000, 3000)
