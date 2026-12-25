@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#fff"/>
+<g fill="none" stroke-width="44" stroke-linejoin="round"><path stroke="#0a5cff" d="M-20 84H124L256 216"/><path stroke="#00874c" d="M-20 198H130L200 232H256"/><path stroke="#e2541b" d="M-20 314H130L200 280H256"/><path stroke="#f0a800" d="M-20 428H124L256 296"/><path stroke="#d3122a" d="M256 256H532"/></g>
+<circle cx="256" cy="256" r="118" fill="#fff" stroke="#111418" stroke-width="30"/><text x="256" y="286" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="88" fill="#d3122a">PDF</text></svg>
