@@ -8,7 +8,7 @@ await p.addInitScript(() => { navigator.canShare = () => true; navigator.share =
 await p.goto(`http://localhost:${srv.address().port}/`); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.screenshot({ path: 'test/v/ph1.png', fullPage: true });
 await c.setOffline(true); await p.reload();
 const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('#snap')]); await fc.setFiles('test/in/turned.jpg');
-await p.setInputFiles('#file', ['test/in/wide.jpg', 'test/in/pic.png']); assert.equal(await p.locator('#shots li').count(), 3);
+const [g] = await Promise.all([p.waitForEvent('filechooser'), p.click('#gallery')]); assert(g.isMultiple()); await g.setFiles(['test/in/wide.jpg', 'test/in/pic.png']); assert.equal(await p.locator('#shots li').count(), 3);
 await p.click('#shots li:nth-child(3) button'); assert.equal(await p.textContent('#fname'), '2 photos'); await p.screenshot({ path: 'test/v/ph2.png', fullPage: true });
 await p.click('#go'); await p.waitForSelector('#out:not([hidden])'); assert.equal(await p.textContent('#rh'), 'Ready'); assert.match(await p.textContent('#stat'), /2 pages/);
 const [d] = await Promise.all([p.waitForEvent('download'), p.click('#save')]); await d.saveAs('test/out/photos.pdf'); assert.match(d.suggestedFilename(), /^Photo \d{4}-\d\d-\d\d .*\.pdf$/);

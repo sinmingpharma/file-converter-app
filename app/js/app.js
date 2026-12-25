@@ -38,14 +38,14 @@ let file, from, result, busy = false, photos = [], startOver = false;
 const bytes = n => n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toFixed(1)} MB`;
 const isPhoto = f => KINDS.photo.ext.test(f.name) || /^image\/(?!svg)/.test(f.type);
 const two = n => String(n).padStart(2, '0');
-function clear() { file = from = result = null; photos = []; startOver = false; thumbs(); $('s2').hidden = $('s3').hidden = true; delete $('map').dataset.on; $('s1').style.removeProperty('--c'); $('fname').textContent = 'Choose a file'; $('finfo').textContent = 'Word, Excel, PowerPoint, email, PDF or photos'; }
+function clear() { file = from = result = null; photos = []; startOver = false; thumbs(); $('s2').hidden = $('s3').hidden = true; delete $('map').dataset.on; $('s1').style.removeProperty('--c'); $('fname').textContent = 'Choose a file'; $('finfo').textContent = 'Word, Excel, PowerPoint, email or PDF'; }
 function thumbs() {
   document.querySelectorAll('#shots img').forEach(i => URL.revokeObjectURL(i.src));
   $('shots').replaceChildren(...photos.map((f, n) => {
     const li = document.createElement('li'), i = new Image(), b = document.createElement('button'); i.src = URL.createObjectURL(f); i.alt = `Photo ${n + 1}`; b.setAttribute('aria-label', `Remove photo ${n + 1}`);
     b.onclick = () => { if (busy) return; const left = photos.filter(q => q !== f); clear(); if (left.length) choose(left); else $('snap').focus(); }; li.append(i, b); return li;
   }));
-  $('shots').hidden = !photos.length; $('snap').textContent = photos.length ? 'Take another photo' : 'Take a photo';
+  $('shots').hidden = !photos.length; $('snap').textContent = photos.length ? 'Take another' : 'Take a photo'; $('gallery').textContent = photos.length ? 'Add from gallery' : 'Photo gallery';
 }
 function choose(list) {
   const f = list?.[0]; if (!f || busy) return; const shots = [...list].filter(isPhoto);
@@ -53,7 +53,7 @@ function choose(list) {
   photos = isPhoto(f) ? [...photos, ...shots] : []; thumbs();
   if (photos.length) {
     const d = new Date(); file = photos; from = 'photo'; file.title = `Photo ${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}.${two(d.getMinutes())}.${two(d.getSeconds())}`;
-    $('fname').textContent = `${photos.length} photo${photos.length === 1 ? '' : 's'}`; $('finfo').textContent = 'Each photo becomes a page. Tap to add photos from your phone.'; offer(); return;
+    $('fname').textContent = `${photos.length} photo${photos.length === 1 ? '' : 's'}`; $('finfo').textContent = 'Each photo becomes a page. Add more below.'; offer(); return;
   }
   file = f; from = Object.keys(KINDS).find(k => KINDS[k].ext.test(f.name));
   $('fname').textContent = f.name;
@@ -75,8 +75,9 @@ function colour() {
 }
 $('to').addEventListener('change', () => { if (busy) return; colour(); $('s3').hidden = true; });
 $('file').addEventListener('change', e => { choose([...e.target.files]); e.target.value = ''; });
-$('cam').addEventListener('change', e => { choose([...e.target.files]); e.target.value = ''; });
+for (const id of ['cam', 'album']) $(id).addEventListener('change', e => { choose([...e.target.files]); e.target.value = ''; });
 $('snap').addEventListener('click', () => { if (!busy) $('cam').click(); });
+$('gallery').addEventListener('click', () => { if (!busy) $('album').click(); });
 for (const [ev, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('pick').addEventListener(ev, e => { e.preventDefault(); $('pick').classList.toggle('over', !!on); if (ev === 'drop') choose([...e.dataTransfer.files]); });
 
 const downloads = globalThis.claude?.use ? claude.use('downloads').catch(() => null) : null;

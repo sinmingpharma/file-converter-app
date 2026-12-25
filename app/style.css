@@ -28,7 +28,7 @@ ol li::after{content:"";position:absolute;left:0;top:0;width:22px;height:22px;bo
 #file{position:absolute;opacity:0;width:1px;height:1px}
 #file:focus-visible~#pick,#pick:has(+#file:focus-visible),button:focus-visible,#to input:focus-visible+span{outline:3px solid var(--word);outline-offset:3px}
 #pick.over{outline:3px dashed var(--ink)}
-#snap{margin-top:8px}
+#pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
 #shots{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 #shots li{padding:0;position:relative}#shots li::before,#shots li::after{display:none}
 #shots img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--field)}

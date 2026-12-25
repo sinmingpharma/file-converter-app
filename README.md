@@ -5,7 +5,7 @@ A phone app for iPhone and Android that converts files on the phone itself. Noth
 | From | To |
 |---|---|
 | Word (.docx), Excel and Google Sheets (.xlsx), PowerPoint (.pptx), Outlook and other email (.msg, .eml) | PDF |
-| Photos, taken in the app or chosen from the phone | PDF, one page each |
+| Photos, taken in the app or chosen from the photo gallery | PDF, one page each |
 | PDF | Word, Excel, PowerPoint |
 
 ## Use it on a phone

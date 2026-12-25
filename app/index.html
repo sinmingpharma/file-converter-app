@@ -30,10 +30,11 @@
   <ol>
     <li id="s1">
       <h2>Your file</h2>
-      <label id="pick" for="file"><b id="fname">Choose a file</b><span id="finfo">Word, Excel, PowerPoint, email, PDF or photos</span></label>
+      <label id="pick" for="file"><b id="fname">Choose a file</b><span id="finfo">Word, Excel, PowerPoint, email or PDF</span></label>
       <input id="file" type="file" multiple>
       <ul id="shots" hidden></ul>
-      <button id="snap" class="alt">Take a photo</button>
+      <div id="pics"><button id="gallery" class="alt">Photo gallery</button><button id="snap" class="alt">Take a photo</button></div>
+      <input id="album" type="file" accept="image/*" multiple hidden>
       <input id="cam" type="file" accept="image/*" capture="environment" hidden>
     </li>
     <li id="s2" hidden>
